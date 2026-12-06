@@ -2,10 +2,15 @@
 
 A standalone browser page for displaying live OpenLP lyrics on a projector or secondary screen. No build or installation required.
 
+## Open the viewer
+
+- [**Open the GitHub Pages preview**](https://cbmflushing.github.io/openlp-viewer/). Refresh or reopen it to load the latest deployed version; open tabs don't update themselves. Test it on your display device before relying on it for projection.
+- [**Download the standalone viewer**](https://github.com/cbmflushing/openlp-viewer/releases/latest/download/lyrics-display.html) and open the downloaded file in a browser. Use this fallback if the hosted preview can't reach OpenLP. You may need to re-enter your settings when switching between the local file and the hosted page.
+
 ## Quick start
 
 1. Start OpenLP and enable its remote API/server (default HTTP port: `4316`). The viewer expects access without a login.
-2. Open [`lyrics-display.html`](lyrics-display.html) in a browser.
+2. Open the hosted preview or the downloaded file using the links above.
 3. In the settings dialog, enter the **OpenLP Server IP** as a host and port, without `http://`:
    - Same computer as OpenLP: `localhost:4316`
    - Another computer: enter the OpenLP computer's address followed by `:4316` (for example, `openlp.example:4316`).
@@ -42,7 +47,7 @@ The viewer refreshes immediately when OpenLP sends a WebSocket state notificatio
 - **Connection help:** after five consecutive failed live-slide requests, check that OpenLP is running, its remote server is enabled, and the server address is correct. Before lyrics have loaded for the current connection, help appears on the display with an Open Settings button; afterward, help appears only inside settings. Retries continue automatically. Any successful response, including an empty slide, clears the notice and resets the failure count. Reset or changing the server starts a new connection lifetime.
 - **Check the API:** open `http://HOST:4316/api/controller/live/text` in the browser, replacing `HOST` with the OpenLP computer's address. It should return JSON.
 - **Push updates unavailable:** check that the discovered WebSocket port (normally `4317`) is reachable through the firewall. Polling continues every second if WebSockets or port discovery are unavailable; if discovery fails with a non-default WebSocket port, polling remains the fallback.
-- **Browser blocks requests:** check the browser console for CORS or mixed-content errors. The viewer uses HTTP and unencrypted WebSockets; an HTTPS-hosted page can block them. A suitable proxy and compatible deployment configuration are needed for HTTPS.
+- **Hosted preview can't reach OpenLP:** if the browser asks for local network access, allow it on your trusted network. Browsers may still block requests from the HTTPS preview to OpenLP's HTTP server or unencrypted WebSocket. If the preview doesn't show live lyrics, use the standalone download above. If that also fails, check the browser console for CORS errors.
 
 Keep the unauthenticated remote API on a trusted network. English lyrics retain only bold, italic, underline, superscript and subscript formatting; other wrappers and attributes are removed. Non-display and foreign-namespace subtrees are omitted. The text fallback is also interpreted as markup for compatibility.
 
